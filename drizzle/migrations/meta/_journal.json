@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797839261249,
+      "tag": "0000_create_profiles_and_projects",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797839270456,
+      "tag": "0001_project_sharing",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797839279892,
+      "tag": "0002_collaboration_presence_comments_versions",
+      "breakpoints": true
+    }
+  ]
+}
