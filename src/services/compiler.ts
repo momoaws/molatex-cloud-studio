@@ -1,5 +1,6 @@
 import katex from "katex";
 import { isImageDataUrl } from "./assets";
+import { findMainFile } from "./migrate";
 import { formatBibEntry, parseBib, type BibEntry } from "./bibliography";
 
 export type OutlineItem = { title: string; level: number; file: string; line: number };
@@ -45,10 +46,8 @@ export function resolveInputs(
 }
 
 export function parseOutline(files: Record<string, string>): OutlineItem[] {
-  const sourceFiles = [
-    "main.tex",
-    ...Object.keys(files).filter((f) => f.endsWith(".tex") && f !== "main.tex"),
-  ];
+  const main = findMainFile(files);
+  const sourceFiles = [main, ...Object.keys(files).filter((f) => f.endsWith(".tex") && f !== main)];
   return sourceFiles.flatMap((file) =>
     (files[file] ?? "")
       .replace(/\r\n/g, "\n")
@@ -1020,7 +1019,7 @@ export function compileProject(
   files: Record<string, string>,
   options: CompileOptions = {},
 ): CompiledDocument {
-  const main = files["main.tex"] !== undefined ? "main.tex" : (Object.keys(files).find((f) => f.endsWith(".tex")) ?? "main.tex");
+  const main = findMainFile(files);
   const flat = { lines: [] as string[], origins: [] as Origin[], verbatim: false, diagnostics: [] as Diagnostic[] };
   flatten(main, files, new Set([main]), flat);
   const source = flat.lines.join("\n");

@@ -46,7 +46,13 @@ import {
 } from "@/services/gemini";
 import { PROVIDERS, streamChat } from "@/services/ai";
 import { toBibTex, type LiteratureResult } from "@/services/citations";
-import { importProject, exportProject, deliverFile } from "@/services/project";
+import { exportProject, deliverFile } from "@/services/project";
+import {
+  clearPendingImport,
+  peekPendingImport,
+  readExport,
+  skippedNotice,
+} from "@/services/migrate";
 import {
   clearWorkspace,
   loadAiConfig,
@@ -73,7 +79,20 @@ const exampleDiff: ProposedDiff = {
 export default function Workspace() {
   // Read synchronously (this component only renders in the browser) so the editor
   // mounts with the saved project instead of the starter files.
-  const [saved] = useState(loadWorkspace);
+  // A project handed over by the move page ("/umzug") opens instead of the saved one.
+  const [handedOver] = useState(peekPendingImport);
+  const [saved] = useState(() =>
+    handedOver
+      ? { ...loadWorkspace(), files: handedOver.files, active: handedOver.active, title: handedOver.title, messages: [] }
+      : loadWorkspace(),
+  );
+  useEffect(() => {
+    if (!handedOver) return;
+    clearPendingImport();
+    const notice = skippedNotice(handedOver.skipped);
+    if (notice) toast.warning(notice, { duration: 12_000 });
+    else toast.success("Projekt importiert");
+  }, [handedOver]);
   const [savedLayout] = useState(loadLayout);
   const [files, setFiles] = useState<Record<string, string>>(
     () => saved?.files ?? { ...starterFiles },
@@ -869,27 +888,27 @@ export default function Workspace() {
       />
       <input
         type="file"
-        accept=".zip"
+        accept=".zip,.tex,.bib,.cls,.sty,.bst"
+        multiple
         className="hidden"
         ref={importInput}
-        aria-label="ZIP-Projekt importieren"
+        aria-label="Projekt importieren"
         onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          void importProject(file)
+          const uploads = Array.from(e.target.files ?? []);
+          if (!uploads.length) return;
+          void readExport(uploads)
             .then(async (next) => {
               // An import opens as its own project instead of overwriting the open cloud project.
               await cloud.detach();
               applyProject({
-                title: file.name.replace(/\.zip$/i, ""),
-                files: next,
-                active:
-                  next["main.tex"] !== undefined
-                    ? "main.tex"
-                    : (Object.keys(next).find((n) => n.endsWith(".tex")) ?? "main.tex"),
+                title: next.title,
+                files: next.files,
+                active: next.active,
                 messages: [],
               });
-              toast.success("Projekt importiert");
+              const notice = skippedNotice(next.skipped);
+              if (notice) toast.warning(notice, { duration: 12_000 });
+              else toast.success("Projekt importiert");
               if (user) void cloud.saveCurrentSoon();
             })
             .catch((error) =>

@@ -23,11 +23,11 @@
 
 ## Import nach molatex2-Projekt (dieses Projekt)
 
-- [ ] Code, Datenstruktur und Zugriffsregeln übernehmen und prüfen.
+- [x] Code, Datenstruktur und Zugriffsregeln übernehmen und prüfen.
 
 ## Prioritäten des Nutzers (in dieser Reihenfolge, nach dem Import)
 
-- [ ] 1. Umzug in einem Klick: Prism- oder Overleaf-Export hochladen wird sofort ein Projekt; Startseite „Prism schließt – hier weiterschreiben“. Zeitkritisch.
+- [x] 1. Umzug in einem Klick: Prism- oder Overleaf-Export hochladen wird sofort ein Projekt; Seite „Prism schließt – hier weiterschreiben“ unter /umzug (PDF-/EPS-Abbildungen werden noch nicht übernommen; ein echter Prism-Export lag nicht zum Testen vor).
 - [ ] 2. Echtes LaTeX mit echtem PDF (beliebige Pakete, Verlagsvorlagen) statt Annäherung und Druckdialog.
 - [ ] 3. Eingebaute KI ohne eigenen Schlüssel; eigener Schlüssel bleibt als Option.
 - [ ] 4. Zusammenarbeit wie Google Docs: Anwesenheit und Live-Cursor, Kommentare am Rand, Versionsverlauf mit Wiederherstellen, Passwort vergessen, automatische Einladungs-E-Mails (wartet auf Absender-Domain).
@@ -39,7 +39,7 @@
 - Every AI provider needs a visitor-provided key. Provider behavior was checked using controlled streaming responses, not live requests; real answer times were not measured.
 - Invitations are not emailed by the app: the owner copies the invitation text or opens it in their own mail program. Two people editing the same lines at once keep their own version and get a notice; there are no live cursors.
 - "Forgot password" is not built. New accounts confirm their email before they are signed in.
-- Existing accounts and cloud projects from the previous app (molatex1.lovable.app) are not imported; waiting on an export.
+- Existing accounts and cloud projects from the previous app (der früheren App) are not imported; waiting on an export.
 - Compilation is a browser approximation; full TeX Live and collaboration are not connected.
 - Crossref DOI reachability was checked live. Search and insertion were exercised with controlled results.
 - The starter paper, authors, study sample and example proposed change are demonstration content.
