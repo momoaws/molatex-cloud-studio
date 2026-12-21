@@ -12,6 +12,7 @@ import {
   TriangleAlert,
   CircleAlert,
   CircleCheck,
+  LoaderCircle,
   X,
 } from "lucide-react";
 import type { CompiledDocument } from "@/services/compiler";
@@ -27,7 +28,11 @@ export function PreviewPane({
   dirty,
   onJump,
   focus,
+  onPdf,
+  pdfBusy,
 }: {
+  onPdf: () => void;
+  pdfBusy: boolean;
   document: CompiledDocument;
   onCompile: () => void;
   onCheck: () => void;
@@ -136,11 +141,12 @@ export function PreviewPane({
           </div>
           <button
             className="download-button"
-            title="Als PDF speichern (Druckdialog, A4)"
-            onClick={() => window.print()}
+            title="Echtes PDF mit LaTeX erstellen und herunterladen"
+            disabled={pdfBusy}
+            onClick={onPdf}
           >
-            <FileDown size={13} />
-            <span>PDF herunterladen</span>
+            {pdfBusy ? <LoaderCircle size={13} className="animate-spin" /> : <FileDown size={13} />}
+            <span>{pdfBusy ? "PDF wird erstellt …" : "PDF herunterladen"}</span>
           </button>
         </div>
       </div>

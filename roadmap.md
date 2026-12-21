@@ -28,7 +28,7 @@
 ## Prioritäten des Nutzers (in dieser Reihenfolge, nach dem Import)
 
 - [x] 1. Umzug in einem Klick: Prism- oder Overleaf-Export hochladen wird sofort ein Projekt; Seite „Prism schließt – hier weiterschreiben“ unter /umzug (PDF-/EPS-Abbildungen werden noch nicht übernommen; ein echter Prism-Export lag nicht zum Testen vor).
-- [ ] 2. Echtes LaTeX mit echtem PDF (beliebige Pakete, Verlagsvorlagen) statt Annäherung und Druckdialog.
+- [x] 2. Echtes PDF: „PDF herunterladen“ übersetzt das Projekt mit echtem LaTeX über den externen Dienst latex.ytotech.com (Einwilligung vor dem ersten Mal). Offen: Die Vorschau im Editor ist weiterhin die Browser-Annäherung; PDF-/EPS-Abbildungen fehlen; Datenschutz/Standort des Dienstes ungeprüft.
 - [ ] 3. Eingebaute KI ohne eigenen Schlüssel; eigener Schlüssel bleibt als Option.
 - [ ] 4. Zusammenarbeit wie Google Docs: Anwesenheit und Live-Cursor, Kommentare am Rand, Versionsverlauf mit Wiederherstellen, Passwort vergessen, automatische Einladungs-E-Mails (wartet auf Absender-Domain).
 - [ ] 5. Literatur: Zotero-Anbindung, arXiv- und PubMed-Suche neben Crossref, Prüfung, ob jede zitierte Quelle existiert.

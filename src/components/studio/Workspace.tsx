@@ -23,6 +23,8 @@ import { StudioDialogs } from "./StudioDialogs";
 import { MathFonts } from "./MathFonts";
 import { AccountDialogs, AccountMenu, type AccountDialog } from "./AccountDialogs";
 import { useCloud } from "./useCloud";
+import { PdfDialogs, type PdfState } from "./PdfDialogs";
+import { PdfError, compilePdf, hasPdfConsent, savePdfConsent } from "@/services/pdf";
 import { useAuth } from "@/hooks/use-auth";
 import type { ProjectData } from "@/services/cloud";
 import { collectLabels, compileProject, parseOutline } from "@/services/compiler";
@@ -275,6 +277,25 @@ export default function Workspace() {
     window.addEventListener("keydown", keydown);
     return () => window.removeEventListener("keydown", keydown);
   }, [compile]);
+
+  // Real PDF: the project is typeset by an outside LaTeX service, after the visitor agreed once.
+  const [pdf, setPdf] = useState<PdfState>({ step: "idle" });
+  const makePdf = async () => {
+    setPdf({ step: "working" });
+    try {
+      const blob = await compilePdf(filesRef.current);
+      const name = title.trim().replace(/[\\/:*?"<>|]+/g, " ").slice(0, 80) || "dokument";
+      await deliverFile(blob, `${name}.pdf`);
+      setPdf({ step: "idle" });
+      toast.success("PDF erstellt");
+    } catch (error) {
+      setPdf({
+        step: "failed",
+        message: error instanceof Error ? error.message : "Das PDF konnte nicht erstellt werden.",
+        log: error instanceof PdfError ? error.log : "",
+      });
+    }
+  };
 
   const outline = useMemo(() => parseOutline(files), [files]);
   const labels = useMemo(() => collectLabels(files), [files]);
@@ -586,6 +607,8 @@ export default function Workspace() {
         setCompiled(build(filesRef.current));
         setDialog("layout");
       }}
+      pdfBusy={pdf.step === "working"}
+      onPdf={() => (hasPdfConsent() ? void makePdf() : setPdf({ step: "ask" }))}
     />
   );
 
@@ -884,6 +907,18 @@ export default function Workspace() {
             `Prüfe diese möglichen Layout-Probleme und schlage konkrete Reparaturen vor:\n${issues.join("\n")}`,
             null,
           );
+        }}
+      />
+      <PdfDialogs
+        state={pdf}
+        onClose={() => setPdf({ step: "idle" })}
+        onPrint={() => {
+          setPdf({ step: "idle" });
+          window.print();
+        }}
+        onAgree={() => {
+          savePdfConsent();
+          void makePdf();
         }}
       />
       <input

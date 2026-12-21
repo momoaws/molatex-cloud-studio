@@ -3000,3 +3000,33 @@ dl.paper-list dd {
     align-content: start;
   }
 }
+
+/* Real PDF */
+.pdf-problems {
+  margin: 0;
+  padding: 10px 12px 10px 26px;
+  list-style: disc;
+  border-radius: 6px;
+  background: var(--danger-soft);
+  font-family: var(--font-code);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.pdf-log summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.pdf-log pre {
+  max-height: 220px;
+  margin: 8px 0 0;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
